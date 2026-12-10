@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flash Wallet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="boot-error" id="bootError" hidden>
+    <h1>Wallet libraries failed to load</h1>
+    <p>This wallet needs an internet connection to load its crypto libraries (ethers, Solana, Stellar). Check your connection and reload the page.</p>
+  </div>
+
+  <!-- Onboarding / unlock gate -->
+  <div class="gate" id="gate">
+    <div class="gate-card">
+      <div class="brand-mark" aria-hidden="true">✳</div>
+      <h1 id="gateTitle">Flash Wallet</h1>
+      <p class="gate-sub" id="gateSub">Non-custodial · Testnet only</p>
+
+      <div id="welcomeActions" hidden>
+        <button class="primary-button" id="createBtn" type="button">Create new wallet</button>
+        <button class="secondary-button" id="importBtn" type="button">Import existing wallet</button>
+        <p class="gate-note">Your seed phrase is encrypted on this device. We never see it.</p>
+      </div>
+
+      <form id="unlockForm" class="gate-form" hidden>
+        <label for="unlockPassword">Password</label>
+        <input type="password" id="unlockPassword" autocomplete="current-password" placeholder="Enter your wallet password">
+        <p class="form-error" id="unlockError" hidden></p>
+        <button class="primary-button" type="submit">Unlock wallet</button>
+        <button class="link-button" type="button" id="resetWalletBtn">Reset wallet (erases this device)</button>
+      </form>
+
+      <form id="createForm" class="gate-form" hidden>
+        <label for="createPassword">Set a password</label>
+        <input type="password" id="createPassword" autocomplete="new-password" placeholder="At least 8 characters">
+        <label for="createPassword2">Confirm password</label>
+        <input type="password" id="createPassword2" autocomplete="new-password" placeholder="Repeat your password">
+        <p class="form-error" id="createError" hidden></p>
+        <button class="primary-button" type="submit">Generate seed phrase</button>
+        <button class="link-button" type="button" data-gate-back>Back</button>
+      </form>
+
+      <div id="seedReveal" hidden>
+        <p class="warn">Write these words down in order. Anyone with them controls your wallet.</p>
+        <div class="seed-grid" id="seedGrid"></div>
+        <label class="check"><input type="checkbox" id="seedSaved"> I have safely stored my seed phrase</label>
+        <button class="primary-button" id="finishCreateBtn" type="button" disabled>Create wallet</button>
+        <button class="link-button" type="button" data-gate-back>Back</button>
+      </div>
+
+      <form id="importForm" class="gate-form" hidden>
+        <label for="importMnemonic">Seed phrase</label>
+        <textarea id="importMnemonic" rows="3" autocomplete="off" spellcheck="false" placeholder="Enter your 12 or 24 words"></textarea>
+        <label for="importPassword">Set a password</label>
+        <input type="password" id="importPassword" autocomplete="new-password" placeholder="At least 8 characters">
+        <label for="importPassword2">Confirm password</label>
+        <input type="password" id="importPassword2" autocomplete="new-password" placeholder="Repeat your password">
+        <p class="form-error" id="importError" hidden></p>
+        <button class="primary-button" type="submit">Import wallet</button>
+        <button class="link-button" type="button" data-gate-back>Back</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- App -->
+  <div class="app-shell" id="appShell" hidden>
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">✳</div>
+      <div class="greeting"><span>Hello,</span> <strong id="greetingName">David</strong></div>
+      <span class="network-badge">TESTNET</span>
+    </header>
+
+    <main id="appMain">
+      <!-- HOME -->
+      <section class="screen active" id="homeScreen" aria-label="Home">
+        <div class="announcement"><span class="announcement-icon">◈</span> Testnet mode — these funds have no real value.</div>
+
+        <section class="balance-card">
+          <div class="chain-pills" id="chainPills">
+            <button class="chain-pill active" data-chain="base" type="button">Base</button>
+            <button class="chain-pill" data-chain="solana" type="button">Solana</button>
+            <button class="chain-pill" data-chain="stellar" type="button">Stellar</button>
+          </div>
+          <div class="balance-label"><span class="chain-stack" id="activeIcon">▰</span> <span id="balanceLabel">Base balance</span></div>
+          <div class="balance-amount"><span id="balanceValue">0.0000</span> <button class="reveal-btn" id="toggleBalance" type="button" aria-label="Hide balance">◉</button></div>
+          <div class="balance-ngn" id="ngnBalance">Base Sepolia · ETH</div>
+          <div class="quick-actions">
+            <button class="action-btn" data-action="send"><span>➤</span> Send</button>
+            <button class="action-btn" data-action="receive"><span>◢</span> Receive</button>
+            <button class="action-btn" data-action="refresh"><span>↻</span> Refresh</button>
+          </div>
+        </section>
+
+        <div class="section-heading">
+          <h2>Your Assets</h2>
+          <button class="text-button" data-action="refresh">Refresh ↻</button>
+        </div>
+        <div class="asset-grid" id="assetGrid"></div>
+
+        <section class="transactions">
+          <div class="section-heading"><h2>Recent Activity</h2><button class="text-button" data-action="transactions">Show more ›</button></div>
+          <div id="homeHistory" class="history-list"><div class="empty-state">Loading activity…</div></div>
+        </section>
+      </section>
+
+      <!-- WALLET -->
+      <section class="screen" id="walletScreen" aria-label="Wallet">
+        <div class="page-title"><h1>Wallet</h1><p>Your keys live on this device. Back them up safely.</p></div>
+
+        <div class="wallet-actions-row">
+          <button class="secondary-button" data-action="reveal">Reveal seed phrase</button>
+          <button class="secondary-button" data-action="lock">Lock wallet</button>
+        </div>
+
+        <div id="walletChains"></div>
+
+        <p class="foot-note">All three accounts are derived from one seed phrase. Testnet only.</p>
+      </section>
+
+      <!-- ME -->
+      <section class="screen" id="meScreen" aria-label="Profile">
+        <div class="profile-header"><div class="avatar">D</div><h1 id="profileName">David</h1><p>Local non-custodial wallet</p></div>
+
+        <div class="profile-group">
+          <h3>Security</h3>
+          <button class="profile-row" data-action="reveal"><span>⚿</span> Reveal seed phrase <b>›</b></button>
+          <button class="profile-row" data-action="password"><span>⌘</span> Change password <b>›</b></button>
+          <button class="profile-row" data-action="lock"><span>▣</span> Lock wallet <b>›</b></button>
+        </div>
+
+        <div class="profile-group">
+          <h3>Wallet</h3>
+          <button class="profile-row" data-action="networks"><span>◈</span> Network information <b>›</b></button>
+          <button class="profile-row" data-action="about"><span>☏</span> About &amp; support <b>›</b></button>
+          <button class="profile-row danger" data-action="delete"><span>␡</span> Delete wallet <b>›</b></button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-screen="home"><span>⌂</span><small>Home</small></button>
+      <button class="nav-item" data-screen="wallet"><span>▣</span><small>Wallet</small></button>
+      <button class="nav-item" data-screen="me"><span>♟</span><small>Me</small></button>
+    </nav>
+  </div>
+
+  <!-- Dynamic modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+      <button class="modal-close" id="modalClose" aria-label="Close" type="button">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Crypto libraries (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6/dist/ethers.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.95.3/lib/index.iife.min.js"></script>
+  <!-- The Stellar browser bundle references a bare `process` global; provide a minimal
+       shim so it loads when included as a classic script. -->
+  <script>
+    if (typeof window.process === "undefined") {
+      window.process = {
+        env: {},
+        browser: true,
+        nextTick: function (fn) { setTimeout(fn, 0); },
+        stdout: { write: function () {} },
+        stderr: { write: function () {} }
+      };
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@12/dist/stellar-sdk.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <!-- Wallet app -->
+  <script src="wallet.js"></script>
+  <script src="chains.js"></script>
+  <script src="ens.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
