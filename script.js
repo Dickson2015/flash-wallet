@@ -286,7 +286,6 @@
     bindApp();
     applyLanguage();
     if (WalletCore.walletExists()) showGateView('unlock');
-    else if (localStorage.getItem(LANG_KEY)) showGateView('welcome');
     else showGateView('language');
   }
 
