@@ -8,6 +8,250 @@
 
   const LANG_KEY = 'ncw.lang';
 
+  const I18N = {
+    en: {
+      heroTitle:'FLASH WALLET', heroLine:'You are one flash away from receiving your token', heroLine2:'Kindly select your language in a flash.',
+      continue:'Continue', welcomeTitle:'Flash Wallet', welcomeSub:'Non-custodial · Testnet only',
+      createNew:'Create new wallet', importExisting:'Import existing wallet', changeLang:'Change language',
+      gateNote:'Your seed phrase is encrypted on this device. We never see it.',
+      unlockTitle:'Welcome back', unlockSub:'Unlock your wallet', password:'Password', unlockPwPh:'Enter your wallet password',
+      unlockBtn:'Unlock wallet', resetWallet:'Reset wallet (erases this device)',
+      createTitle:'Create wallet', createSub:'Choose a password to encrypt your seed phrase',
+      setPw:'Set a password', pwPh:'At least 8 characters', confirmPw:'Confirm password', confirmPwPh:'Repeat your password',
+      genSeed:'Generate seed phrase', back:'Back',
+      seedTitle:'Your seed phrase', seedSub:'Write it down in order and keep it offline',
+      seedWarn:'Write these words down in order. Anyone with them controls your wallet.',
+      seedSaved:'I have safely stored my seed phrase', createWallet:'Create wallet',
+      importTitle:'Import wallet', importSub:'Restore from an existing seed phrase',
+      seedPhrase:'Seed phrase', importPh:'Enter your 12 or 24 words', importWallet:'Import wallet',
+      hello:'Hello,', testnet:'TESTNET', testnetMode:'Testnet mode — these funds have no real value.',
+      balance:'balance', hideBalance:'Hide balance', send:'Send', receive:'Receive', refresh:'Refresh',
+      yourAssets:'Your Assets', recentActivity:'Recent Activity', showMore:'Show more ›', loadingActivity:'Loading activity…',
+      wallet:'Wallet', walletKeys:'Your keys live on this device. Back them up safely.',
+      revealSeed:'Reveal seed phrase', lockWallet:'Lock wallet', allDerived:'All three accounts are derived from one seed phrase. Testnet only.',
+      profile:'Local non-custodial wallet', security:'Security', changePassword:'Change password', walletGroup:'Wallet',
+      netInfo:'Network information', aboutSupport:'About & support', deleteWallet:'Delete wallet',
+      home:'Home', me:'Me',
+      noticeTitle:'Flash Notice', noticeBody:'Never submit your recovery phrase, private key, wallet password or authentication codes. Flash support will never ask for them.',
+      iUnderstand:'I understand',
+      copied:'Copied to clipboard.', walletCreated:'Wallet created.', walletImported:'Wallet imported.', walletErased:'Wallet erased from this device.',
+      refreshing:'Refreshing balances…', refreshed:'Balances updated.',
+      pwMin:'Password must be at least 8 characters.', pwNoMatch:'Passwords do not match.',
+      badPhrase:'That seed phrase is not valid. Check the words and order.',
+      creating:'Creating…', importing:'Importing…', unlocking:'Unlocking…',
+      couldNotCreate:'Could not create wallet.', couldNotImport:'Could not import wallet.', couldNotUnlock:'Could not unlock.',
+      incorrectPw:'Incorrect password.', noActivity:'No {name} activity yet.',
+      sent:'Sent', received:'Received', failed:' · failed',
+      sendCrypto:'Send crypto', sendLead:'Transfers are real on testnet. Double-check the address and network.',
+      network:'Network', recipient:'Recipient address', recipientEns:'Recipient address or ENS name',
+      recipientPh:'Paste a testnet address', recipientPhEns:'0x address or name.eth', amount:'Amount', available:'Available: ', max:'Max',
+      reviewSend:'Review & send', resolving:'Resolving…', resolvingName:'Resolving {name}…',
+      enterValid:'Enter a valid {name} ({network}) address', enterValidEns:'Enter a valid {name} ({network}) address or ENS name.',
+      enterAmount:'Enter an amount greater than zero.', exceeds:'Amount exceeds your balance of {bal} {sym}.',
+      confirmSend:'Confirm send', to:'To', broadcastInfo:'This broadcasts a real {name} testnet transaction. Gas/fees apply.',
+      sendNow:'Send now', sending:'Sending…', sendingLead:'Broadcasting your {name} transfer. This can take a few seconds.',
+      waiting:'Waiting for confirmation…', sentTitle:'Sent', confirmed:'Transaction confirmed on {network}.',
+      txHash:'Tx hash', viewOn:'View on {name}', done:'Done', sendFailed:'Send failed', tryAgain:'Try again', close:'Close',
+      receiveTitle:'Receive {name}', receiveLead:'Share this {network} address to receive {sym}.', copy:'Copy',
+      getTestnet:'Get testnet {sym}', faucetRequested:'Testnet funds requested. Refreshing balance…',
+      faucetCredited:'Testnet funds credited.', couldNotFund:'Could not request funds.', funded:'This account was funded.',
+      openFaucet:'Open faucet', openFaucetLead:'Get {sym} for {network} from the official faucet.',
+      revealTitle:'Reveal seed phrase', revealLead:'Enter your password to reveal your recovery phrase. Never share it.',
+      revealBtn:'Reveal', yourRecovery:'Your recovery phrase', recoveryWarn:'Keep this offline. Anyone with these words can take your funds.',
+      hide:'Hide', currentPw:'Current password', newPw:'New password', updatePw:'Update password', pwChanged:'Password changed.',
+      resetTitle:'Reset wallet', resetBody:'This erases the encrypted seed phrase on this device. Make sure you have your backup first.',
+      cancel:'Cancel', erase:'Erase',
+      netInfoTitle:'Network information', netInfoLead:'This wallet connects to public testnets only. No mainnet funds are at risk.',
+      aboutTitle:'About Flash Wallet', aboutBody:'Flash Wallet is a non-custodial testnet wallet. Your keys are generated locally, encrypted with your password (AES-256-GCM + PBKDF2), and stored only on this device.',
+      support:'Support: support@flashwallet.app', deleteConfirm:'Delete this wallet from this device? Make sure your seed phrase is backed up.',
+      deleteNow:'Delete wallet', deleteCancelled:'Delete cancelled.', txSent:'Transaction sent.',
+      notEnough:'Not enough {sym} to cover fees.', balLoading:'Balance still loading.',
+      langChanged:'Language changed.'
+    },
+    es: {
+      heroTitle:'FLASH WALLET', heroLine:'Estás a un flash de recibir tu token', heroLine2:'Selecciona tu idioma en un flash.',
+      continue:'Continuar', welcomeTitle:'Flash Wallet', welcomeSub:'Sin custodia · Solo testnet',
+      createNew:'Crear nueva billetera', importExisting:'Importar billetera existente', changeLang:'Cambiar idioma',
+      gateNote:'Tu frase semilla se cifra en este dispositivo. Nunca la vemos.',
+      unlockTitle:'Bienvenido de nuevo', unlockSub:'Desbloquea tu billetera', password:'Contraseña', unlockPwPh:'Ingresa la contraseña de tu billetera',
+      unlockBtn:'Desbloquear billetera', resetWallet:'Restablecer billetera (borra este dispositivo)',
+      createTitle:'Crear billetera', createSub:'Elige una contraseña para cifrar tu frase semilla',
+      setPw:'Crear una contraseña', pwPh:'Al menos 8 caracteres', confirmPw:'Confirmar contraseña', confirmPwPh:'Repite tu contraseña',
+      genSeed:'Generar frase semilla', back:'Atrás',
+      seedTitle:'Tu frase semilla', seedSub:'Escríbela en orden y guárdala sin conexión',
+      seedWarn:'Escribe estas palabras en orden. Quien las tenga controla tu billetera.',
+      seedSaved:'He guardado mi frase semilla de forma segura', createWallet:'Crear billetera',
+      importTitle:'Importar billetera', importSub:'Restaura desde una frase semilla existente',
+      seedPhrase:'Frase semilla', importPh:'Ingresa tus 12 o 24 palabras', importWallet:'Importar billetera',
+      hello:'Hola,', testnet:'TESTNET', testnetMode:'Modo testnet — estos fondos no tienen valor real.',
+      balance:'saldo', hideBalance:'Ocultar saldo', send:'Enviar', receive:'Recibir', refresh:'Actualizar',
+      yourAssets:'Tus activos', recentActivity:'Actividad reciente', showMore:'Ver más ›', loadingActivity:'Cargando actividad…',
+      wallet:'Billetera', walletKeys:'Tus claves viven en este dispositivo. Respalda con seguridad.',
+      revealSeed:'Mostrar frase semilla', lockWallet:'Bloquear billetera', allDerived:'Las tres cuentas se derivan de una sola frase semilla. Solo testnet.',
+      profile:'Billetera local sin custodia', security:'Seguridad', changePassword:'Cambiar contraseña', walletGroup:'Billetera',
+      netInfo:'Información de red', aboutSupport:'Acerca de y soporte', deleteWallet:'Eliminar billetera',
+      home:'Inicio', me:'Yo',
+      noticeTitle:'Aviso de Flash', noticeBody:'Nunca envíes tu frase de recuperación, clave privada, contraseña de billetera ni códigos de autenticación. El soporte de Flash nunca los pedirá.',
+      iUnderstand:'Entiendo',
+      copied:'Copiado al portapapeles.', walletCreated:'Billetera creada.', walletImported:'Billetera importada.', walletErased:'Billetera borrada de este dispositivo.',
+      refreshing:'Actualizando saldos…', refreshed:'Saldos actualizados.',
+      pwMin:'La contraseña debe tener al menos 8 caracteres.', pwNoMatch:'Las contraseñas no coinciden.',
+      badPhrase:'Esa frase semilla no es válida. Revisa las palabras y el orden.',
+      creating:'Creando…', importing:'Importando…', unlocking:'Desbloqueando…',
+      couldNotCreate:'No se pudo crear la billetera.', couldNotImport:'No se pudo importar la billetera.', couldNotUnlock:'No se pudo desbloquear.',
+      incorrectPw:'Contraseña incorrecta.', noActivity:'Aún no hay actividad en {name}.',
+      sent:'Enviado', received:'Recibido', failed:' · falló',
+      sendCrypto:'Enviar cripto', sendLead:'Las transferencias son reales en testnet. Verifica la dirección y la red.',
+      network:'Red', recipient:'Dirección del destinatario', recipientEns:'Dirección o nombre ENS',
+      recipientPh:'Pega una dirección de testnet', recipientPhEns:'Dirección 0x o nombre.eth', amount:'Monto', available:'Disponible: ', max:'Máx',
+      reviewSend:'Revisar y enviar', resolving:'Resolviendo…', resolvingName:'Resolviendo {name}…',
+      enterValid:'Ingresa una dirección válida de {name} ({network})', enterValidEns:'Ingresa una dirección válida de {name} ({network}) o un nombre ENS.',
+      enterAmount:'Ingresa un monto mayor que cero.', exceeds:'El monto supera tu saldo de {bal} {sym}.',
+      confirmSend:'Confirmar envío', to:'Para', broadcastInfo:'Esto envía una transacción real de testnet en {name}. Se aplican comisiones.',
+      sendNow:'Enviar ahora', sending:'Enviando…', sendingLead:'Transmitiendo tu transferencia en {name}. Esto puede tardar unos segundos.',
+      waiting:'Esperando confirmación…', sentTitle:'Enviado', confirmed:'Transacción confirmada en {network}.',
+      txHash:'Hash de tx', viewOn:'Ver en {name}', done:'Listo', sendFailed:'Envío fallido', tryAgain:'Intentar de nuevo', close:'Cerrar',
+      receiveTitle:'Recibir {name}', receiveLead:'Comparte esta dirección de {network} para recibir {sym}.', copy:'Copiar',
+      getTestnet:'Obtener {sym} de testnet', faucetRequested:'Fondos de testnet solicitados. Actualizando saldo…',
+      faucetCredited:'Fondos de testnet acreditados.', couldNotFund:'No se pudieron solicitar fondos.', funded:'Esta cuenta fue financiada.',
+      openFaucet:'Abrir faucet', openFaucetLead:'Obtén {sym} para {network} desde el faucet oficial.',
+      revealTitle:'Mostrar frase semilla', revealLead:'Ingresa tu contraseña para ver tu frase de recuperación. Nunca la compartas.',
+      revealBtn:'Mostrar', yourRecovery:'Tu frase de recuperación', recoveryWarn:'Guárdala sin conexión. Cualquiera con estas palabras puede tomar tus fondos.',
+      hide:'Ocultar', currentPw:'Contraseña actual', newPw:'Nueva contraseña', updatePw:'Actualizar contraseña', pwChanged:'Contraseña cambiada.',
+      resetTitle:'Restablecer billetera', resetBody:'Esto borra la frase semilla cifrada en este dispositivo. Asegúrate de tener tu respaldo primero.',
+      cancel:'Cancelar', erase:'Borrar',
+      netInfoTitle:'Información de red', netInfoLead:'Esta billetera se conecta solo a testnets públicas. No hay fondos de mainnet en riesgo.',
+      aboutTitle:'Acerca de Flash Wallet', aboutBody:'Flash Wallet es una billetera sin custodia de testnet. Tus claves se generan localmente, se cifran con tu contraseña (AES-256-GCM + PBKDF2) y se guardan solo en este dispositivo.',
+      support:'Soporte: support@flashwallet.app', deleteConfirm:'¿Eliminar esta billetera de este dispositivo? Asegúrate de tener respaldada tu frase semilla.',
+      deleteNow:'Eliminar billetera', deleteCancelled:'Eliminación cancelada.', txSent:'Transacción enviada.',
+      notEnough:'No hay suficiente {sym} para cubrir las comisiones.', balLoading:'El saldo aún está cargando.',
+      langChanged:'Idioma cambiado.'
+    },
+    fr: {
+      heroTitle:'FLASH WALLET', heroLine:"Vous n'êtes qu'à un flash de recevoir votre jeton", heroLine2:'Sélectionnez votre langue en un flash.',
+      continue:'Continuer', welcomeTitle:'Flash Wallet', welcomeSub:'Non dépositaire · Testnet uniquement',
+      createNew:'Créer un nouveau portefeuille', importExisting:'Importer un portefeuille existant', changeLang:'Changer de langue',
+      gateNote:"Votre phrase secrète est chiffrée sur cet appareil. Nous ne la voyons jamais.",
+      unlockTitle:'Bon retour', unlockSub:'Déverrouillez votre portefeuille', password:'Mot de passe', unlockPwPh:'Entrez le mot de passe du portefeuille',
+      unlockBtn:'Déverrouiller le portefeuille', resetWallet:"Réinitialiser le portefeuille (efface cet appareil)",
+      createTitle:'Créer un portefeuille', createSub:'Choisissez un mot de passe pour chiffrer votre phrase secrète',
+      setPw:'Définir un mot de passe', pwPh:'Au moins 8 caractères', confirmPw:'Confirmer le mot de passe', confirmPwPh:'Répétez votre mot de passe',
+      genSeed:'Générer la phrase secrète', back:'Retour',
+      seedTitle:'Votre phrase secrète', seedSub:"Notez-la dans l'ordre et gardez-la hors ligne",
+      seedWarn:"Notez ces mots dans l'ordre. Quiconque les possède contrôle votre portefeuille.",
+      seedSaved:"J'ai sauvegardé ma phrase secrète en lieu sûr", createWallet:'Créer le portefeuille',
+      importTitle:'Importer un portefeuille', importSub:'Restaurer depuis une phrase secrète existante',
+      seedPhrase:'Phrase secrète', importPh:'Entrez vos 12 ou 24 mots', importWallet:'Importer le portefeuille',
+      hello:'Bonjour,', testnet:'TESTNET', testnetMode:"Mode testnet — ces fonds n'ont aucune valeur réelle.",
+      balance:'solde', hideBalance:'Masquer le solde', send:'Envoyer', receive:'Recevoir', refresh:'Actualiser',
+      yourAssets:'Vos actifs', recentActivity:'Activité récente', showMore:'Voir plus ›', loadingActivity:"Chargement de l'activité…",
+      wallet:'Portefeuille', walletKeys:'Vos clés restent sur cet appareil. Sauvegardez-les en sécurité.',
+      revealSeed:'Afficher la phrase secrète', lockWallet:'Verrouiller le portefeuille', allDerived:"Les trois comptes sont dérivés d'une seule phrase secrète. Testnet uniquement.",
+      profile:'Portefeuille local non dépositaire', security:'Sécurité', changePassword:'Changer le mot de passe', walletGroup:'Portefeuille',
+      netInfo:'Informations réseau', aboutSupport:'À propos et support', deleteWallet:'Supprimer le portefeuille',
+      home:'Accueil', me:'Moi',
+      noticeTitle:'Avis Flash', noticeBody:"Ne communiquez jamais votre phrase de récupération, clé privée, mot de passe du portefeuille ou codes d'authentification. Le support Flash ne les demandera jamais.",
+      iUnderstand:"Je comprends",
+      copied:'Copié dans le presse-papiers.', walletCreated:'Portefeuille créé.', walletImported:'Portefeuille importé.', walletErased:'Portefeuille effacé de cet appareil.',
+      refreshing:'Actualisation des soldes…', refreshed:'Soldes mis à jour.',
+      pwMin:'Le mot de passe doit contenir au moins 8 caractères.', pwNoMatch:'Les mots de passe ne correspondent pas.',
+      badPhrase:"Cette phrase secrète n'est pas valide. Vérifiez les mots et l'ordre.",
+      creating:'Création…', importing:'Importation…', unlocking:'Déverrouillage…',
+      couldNotCreate:'Impossible de créer le portefeuille.', couldNotImport:"Impossible d'importer le portefeuille.", couldNotUnlock:'Impossible de déverrouiller.',
+      incorrectPw:'Mot de passe incorrect.', noActivity:"Aucune activité {name} pour l'instant.",
+      sent:'Envoyé', received:'Reçu', failed:' · échec',
+      sendCrypto:'Envoyer des cryptos', sendLead:"Les transferts sont réels sur testnet. Vérifiez l'adresse et le réseau.",
+      network:'Réseau', recipient:'Adresse du destinataire', recipientEns:'Adresse ou nom ENS du destinataire',
+      recipientPh:'Collez une adresse testnet', recipientPhEns:'Adresse 0x ou nom.eth', amount:'Montant', available:'Disponible : ', max:'Max',
+      reviewSend:'Vérifier et envoyer', resolving:'Résolution…', resolvingName:'Résolution de {name}…',
+      enterValid:'Entrez une adresse {name} ({network}) valide', enterValidEns:'Entrez une adresse {name} ({network}) valide ou un nom ENS.',
+      enterAmount:'Entrez un montant supérieur à zéro.', exceeds:'Le montant dépasse votre solde de {bal} {sym}.',
+      confirmSend:"Confirmer l'envoi", to:'À', broadcastInfo:'Ceci diffuse une vraie transaction testnet {name}. Des frais s’appliquent.',
+      sendNow:'Envoyer maintenant', sending:'Envoi…', sendingLead:'Diffusion de votre transfert {name}. Cela peut prendre quelques secondes.',
+      waiting:'En attente de confirmation…', sentTitle:'Envoyé', confirmed:'Transaction confirmée sur {network}.',
+      txHash:'Hash tx', viewOn:'Voir sur {name}', done:'Terminé', sendFailed:"Échec de l'envoi", tryAgain:'Réessayer', close:'Fermer',
+      receiveTitle:'Recevoir {name}', receiveLead:'Partagez cette adresse {network} pour recevoir des {sym}.', copy:'Copier',
+      getTestnet:'Obtenir des {sym} testnet', faucetRequested:'Fonds testnet demandés. Actualisation du solde…',
+      faucetCredited:'Fonds testnet crédités.', couldNotFund:'Impossible de demander des fonds.', funded:'Ce compte a été financé.',
+      openFaucet:'Ouvrir le faucet', openFaucetLead:'Obtenez des {sym} pour {network} via le faucet officiel.',
+      revealTitle:'Afficher la phrase secrète', revealLead:'Entrez votre mot de passe pour afficher votre phrase de récupération. Ne la partagez jamais.',
+      revealBtn:'Afficher', yourRecovery:'Votre phrase de récupération', recoveryWarn:'Gardez-la hors ligne. Quiconque possède ces mots peut prendre vos fonds.',
+      hide:'Masquer', currentPw:'Mot de passe actuel', newPw:'Nouveau mot de passe', updatePw:'Mettre à jour le mot de passe', pwChanged:'Mot de passe modifié.',
+      resetTitle:'Réinitialiser le portefeuille', resetBody:"Cela efface la phrase secrète chiffrée sur cet appareil. Assurez-vous d'avoir une sauvegarde.",
+      cancel:'Annuler', erase:'Effacer',
+      netInfoTitle:'Informations réseau', netInfoLead:"Ce portefeuille se connecte uniquement aux testnets publics. Aucun fonds mainnet n'est à risque.",
+      aboutTitle:'À propos de Flash Wallet', aboutBody:"Flash Wallet est un portefeuille testnet non dépositaire. Vos clés sont générées localement, chiffrées avec votre mot de passe (AES-256-GCM + PBKDF2) et stockées uniquement sur cet appareil.",
+      support:'Support : support@flashwallet.app', deleteConfirm:'Supprimer ce portefeuille de cet appareil ? Assurez-vous que votre phrase secrète est sauvegardée.',
+      deleteNow:'Supprimer le portefeuille', deleteCancelled:'Suppression annulée.', txSent:'Transaction envoyée.',
+      notEnough:'Pas assez de {sym} pour couvrir les frais.', balLoading:'Le solde est en cours de chargement.',
+      langChanged:'Langue modifiée.'
+    }
+  };
+  // Fallback: pt/de/ar use English for now? No - provide basic translations.
+  I18N.pt = Object.assign({}, I18N.en, {
+    heroLine:'Você está a um flash de receber seu token', heroLine2:'Selecione seu idioma em um flash.',
+    continue:'Continuar', welcomeSub:'Sem custódia · Apenas testnet', createNew:'Criar nova carteira', importExisting:'Importar carteira existente', changeLang:'Mudar idioma',
+    gateNote:'Sua frase-semente é criptografada neste dispositivo. Nunca a vemos.',
+    unlockTitle:'Bem-vindo de volta', unlockSub:'Desbloqueie sua carteira', password:'Senha', unlockPwPh:'Digite a senha da sua carteira', unlockBtn:'Desbloquear carteira', resetWallet:'Redefinir carteira (apaga este dispositivo)',
+    createTitle:'Criar carteira', createSub:'Escolha uma senha para criptografar sua frase-semente', setPw:'Defina uma senha', pwPh:'Pelo menos 8 caracteres', confirmPw:'Confirmar senha', confirmPwPh:'Repita sua senha', genSeed:'Gerar frase-semente', back:'Voltar',
+    seedTitle:'Sua frase-semente', seedSub:'Anote em ordem e guarde offline', seedWarn:'Anote estas palavras em ordem. Quem as tiver controla sua carteira.', seedSaved:'Guardei minha frase-semente com segurança', createWallet:'Criar carteira',
+    importTitle:'Importar carteira', importSub:'Restaure a partir de uma frase-semente existente', seedPhrase:'Frase-semente', importPh:'Digite suas 12 ou 24 palavras', importWallet:'Importar carteira',
+    hello:'Olá,', testnetMode:'Modo testnet — estes fundos não têm valor real.', balance:'saldo', hideBalance:'Ocultar saldo', send:'Enviar', receive:'Receber', refresh:'Atualizar',
+    yourAssets:'Seus ativos', recentActivity:'Atividade recente', showMore:'Mostrar mais ›', loadingActivity:'Carregando atividade…',
+    wallet:'Carteira', walletKeys:'Suas chaves ficam neste dispositivo. Faça backup com segurança.', revealSeed:'Revelar frase-semente', lockWallet:'Bloquear carteira', allDerived:'Todas as três contas são derivadas de uma única frase-semente. Apenas testnet.',
+    profile:'Carteira local sem custódia', security:'Segurança', changePassword:'Alterar senha', walletGroup:'Carteira', netInfo:'Informações de rede', aboutSupport:'Sobre e suporte', deleteWallet:'Excluir carteira', home:'Início', me:'Eu',
+    noticeTitle:'Aviso Flash', noticeBody:'Nunca envie sua frase de recuperação, chave privada, senha da carteira ou códigos de autenticação. O suporte Flash nunca pedirá isso.', iUnderstand:'Entendi',
+    copied:'Copiado para a área de transferência.', walletCreated:'Carteira criada.', walletImported:'Carteira importada.', refreshing:'Atualizando saldos…', refreshed:'Saldos atualizados.',
+    pwMin:'A senha deve ter pelo menos 8 caracteres.', pwNoMatch:'As senhas não coincidem.', badPhrase:'Essa frase-semente não é válida. Verifique as palavras e a ordem.',
+    creating:'Criando…', importing:'Importando…', unlocking:'Desbloqueando…', incorrectPw:'Senha incorreta.', noActivity:'Ainda não há atividade em {name}.',
+    sent:'Enviado', received:'Recebido', sendCrypto:'Enviar cripto', sendLead:'Transferências são reais na testnet. Verifique o endereço e a rede.',
+    network:'Rede', recipient:'Endereço do destinatário', recipientEns:'Endereço ou nome ENS do destinatário', recipientPh:'Cole um endereço testnet', recipientPhEns:'Endereço 0x ou nome.eth', amount:'Valor', available:'Disponível: ', max:'Máx',
+    reviewSend:'Revisar e enviar', resolving:'Resolvendo…', resolvingName:'Resolvendo {name}…', confirmSend:'Confirmar envio', to:'Para', sendNow:'Enviar agora', sending:'Enviando…', waiting:'Aguardando confirmação…', sentTitle:'Enviado', confirmed:'Transação confirmada em {network}.', done:'Concluído', sendFailed:'Falha no envio', tryAgain:'Tentar novamente', close:'Fechar',
+    receiveTitle:'Receber {name}', receiveLead:'Compartilhe este endereço {network} para receber {sym}.', copy:'Copiar', getTestnet:'Obter {sym} de testnet', cancel:'Cancelar', erase:'Apagar', langChanged:'Idioma alterado.'
+  });
+  I18N.de = Object.assign({}, I18N.en, {
+    heroLine:'Du bist nur einen Flash davon entfernt, deinen Token zu erhalten', heroLine2:'Wähle deine Sprache in einem Flash.',
+    continue:'Weiter', welcomeSub:'Nicht verwahrt · Nur Testnet', createNew:'Neue Wallet erstellen', importExisting:'Bestehende Wallet importieren', changeLang:'Sprache ändern',
+    gateNote:'Deine Seed-Phrase wird auf diesem Gerät verschlüsselt. Wir sehen sie nie.',
+    unlockTitle:'Willkommen zurück', unlockSub:'Entsperre deine Wallet', password:'Passwort', unlockPwPh:'Wallet-Passwort eingeben', unlockBtn:'Wallet entsperren', resetWallet:'Wallet zurücksetzen (löscht dieses Gerät)',
+    createTitle:'Wallet erstellen', createSub:'Wähle ein Passwort, um deine Seed-Phrase zu verschlüsseln', setPw:'Passwort festlegen', pwPh:'Mindestens 8 Zeichen', confirmPw:'Passwort bestätigen', confirmPwPh:'Passwort wiederholen', genSeed:'Seed-Phrase generieren', back:'Zurück',
+    seedTitle:'Deine Seed-Phrase', seedSub:'Schreibe sie der Reihe nach auf und bewahre sie offline auf', seedWarn:'Schreibe diese Wörter der Reihe nach auf. Wer sie hat, kontrolliert deine Wallet.', seedSaved:'Ich habe meine Seed-Phrase sicher gespeichert', createWallet:'Wallet erstellen',
+    importTitle:'Wallet importieren', importSub:'Aus einer bestehenden Seed-Phrase wiederherstellen', seedPhrase:'Seed-Phrase', importPh:'Gib deine 12 oder 24 Wörter ein', importWallet:'Wallet importieren',
+    hello:'Hallo,', testnetMode:'Testnet-Modus — diese Guthaben haben keinen echten Wert.', balance:'Guthaben', hideBalance:'Guthaben ausblenden', send:'Senden', receive:'Empfangen', refresh:'Aktualisieren',
+    yourAssets:'Deine Assets', recentActivity:'Letzte Aktivität', showMore:'Mehr anzeigen ›', loadingActivity:'Aktivität wird geladen…',
+    wallet:'Wallet', walletKeys:'Deine Schlüssel bleiben auf diesem Gerät. Sichere sie sorgfältig.', revealSeed:'Seed-Phrase anzeigen', lockWallet:'Wallet sperren', allDerived:'Alle drei Konten werden aus einer Seed-Phrase abgeleitet. Nur Testnet.',
+    profile:'Lokale nicht verwahrte Wallet', security:'Sicherheit', changePassword:'Passwort ändern', walletGroup:'Wallet', netInfo:'Netzwerkinformationen', aboutSupport:'Über & Support', deleteWallet:'Wallet löschen', home:'Start', me:'Ich',
+    noticeTitle:'Flash-Hinweis', noticeBody:'Gib niemals deine Wiederherstellungsphrase, deinen privaten Schlüssel, dein Wallet-Passwort oder Authentifizierungscodes weiter. Der Flash-Support wird nie danach fragen.', iUnderstand:'Verstanden',
+    copied:'In die Zwischenablage kopiert.', walletCreated:'Wallet erstellt.', walletImported:'Wallet importiert.', refreshing:'Guthaben werden aktualisiert…', refreshed:'Guthaben aktualisiert.',
+    pwMin:'Das Passwort muss mindestens 8 Zeichen lang sein.', pwNoMatch:'Passwörter stimmen nicht überein.', badPhrase:'Diese Seed-Phrase ist ungültig. Prüfe die Wörter und die Reihenfolge.',
+    creating:'Erstelle…', importing:'Importiere…', unlocking:'Entsperre…', incorrectPw:'Falsches Passwort.', noActivity:'Noch keine {name}-Aktivität.',
+    sent:'Gesendet', received:'Empfangen', sendCrypto:'Krypto senden', sendLead:'Überweisungen sind im Testnet echt. Prüfe Adresse und Netzwerk.',
+    network:'Netzwerk', recipient:'Empfängeradresse', recipientEns:'Empfängeradresse oder ENS-Name', recipientPh:'Testnet-Adresse einfügen', recipientPhEns:'0x-Adresse oder name.eth', amount:'Betrag', available:'Verfügbar: ', max:'Max',
+    reviewSend:'Prüfen & senden', resolving:'Wird aufgelöst…', resolvingName:'{name} wird aufgelöst…', confirmSend:'Senden bestätigen', to:'An', sendNow:'Jetzt senden', sending:'Senden…', waiting:'Warte auf Bestätigung…', sentTitle:'Gesendet', confirmed:'Transaktion auf {network} bestätigt.', done:'Fertig', sendFailed:'Senden fehlgeschlagen', tryAgain:'Erneut versuchen', close:'Schließen',
+    receiveTitle:'{name} empfangen', receiveLead:'Teile diese {network}-Adresse, um {sym} zu empfangen.', copy:'Kopieren', getTestnet:'Testnet-{sym} holen', cancel:'Abbrechen', erase:'Löschen', langChanged:'Sprache geändert.'
+  });
+  I18N.ar = Object.assign({}, I18N.en, {
+    heroLine:'أنت على بعد فلاش واحد من استلام رمزك', heroLine2:'اختر لغتك في لمح البصر.',
+    continue:'متابعة', welcomeSub:'غير وصائي · شبكة اختبار فقط', createNew:'إنشاء محفظة جديدة', importExisting:'استيراد محفظة موجودة', changeLang:'تغيير اللغة',
+    gateNote:'يتم تشفير عبارة الاسترداد على هذا الجهاز. لا يمكننا رؤيتها.',
+    unlockTitle:'مرحبًا بعودتك', unlockSub:'افتح محفظتك', password:'كلمة المرور', unlockPwPh:'أدخل كلمة مرور المحفظة', unlockBtn:'فتح المحفظة', resetWallet:'إعادة تعيين المحفظة (يمسح هذا الجهاز)',
+    createTitle:'إنشاء محفظة', createSub:'اختر كلمة مرور لتشفير عبارة الاسترداد', setPw:'تعيين كلمة مرور', pwPh:'8 أحرف على الأقل', confirmPw:'تأكيد كلمة المرور', confirmPwPh:'أعد إدخال كلمة المرور', genSeed:'إنشاء عبارة الاسترداد', back:'رجوع',
+    seedTitle:'عبارة الاسترداد الخاصة بك', seedSub:'اكتبها بالترتيب واحتفظ بها دون اتصال', seedWarn:'اكتب هذه الكلمات بالترتيب. من يملكها يتحكم في محفظتك.', seedSaved:'لقد حفظت عبارة الاسترداد بأمان', createWallet:'إنشاء المحفظة',
+    importTitle:'استيراد محفظة', importSub:'استعد من عبارة استرداد موجودة', seedPhrase:'عبارة الاسترداد', importPh:'أدخل 12 أو 24 كلمة', importWallet:'استيراد المحفظة',
+    hello:'مرحبًا،', testnetMode:'وضع شبكة الاختبار — هذه الأموال ليس لها قيمة حقيقية.', balance:'الرصيد', hideBalance:'إخفاء الرصيد', send:'إرسال', receive:'استلام', refresh:'تحديث',
+    yourAssets:'أصولك', recentActivity:'النشاط الأخير', showMore:'عرض المزيد ›', loadingActivity:'جارٍ تحميل النشاط…',
+    wallet:'المحفظة', walletKeys:'مفاتيحك محفوظة على هذا الجهاز. احتفظ بنسخة احتياطية آمنة.', revealSeed:'إظهار عبارة الاسترداد', lockWallet:'قفل المحفظة', allDerived:'جميع الحسابات الثلاثة مشتقة من عبارة استرداد واحدة. شبكة اختبار فقط.',
+    profile:'محفظة محلية غير وصائية', security:'الأمان', changePassword:'تغيير كلمة المرور', walletGroup:'المحفظة', netInfo:'معلومات الشبكة', aboutSupport:'حول والدعم', deleteWallet:'حذف المحفظة', home:'الرئيسية', me:'أنا',
+    noticeTitle:'تنبيه Flash', noticeBody:'لا تشارك أبدًا عبارة الاسترداد أو المفتاح الخاص أو كلمة مرور المحفظة أو رموز المصادقة. لن يطلبها دعم Flash أبدًا.', iUnderstand:'فهمت',
+    copied:'تم النسخ إلى الحافظة.', walletCreated:'تم إنشاء المحفظة.', walletImported:'تم استيراد المحفظة.', refreshing:'جارٍ تحديث الأرصدة…', refreshed:'تم تحديث الأرصدة.',
+    pwMin:'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.', pwNoMatch:'كلمتا المرور غير متطابقتين.', badPhrase:'عبارة الاسترداد غير صالحة. تحقق من الكلمات والترتيب.',
+    creating:'جارٍ الإنشاء…', importing:'جارٍ الاستيراد…', unlocking:'جارٍ الفتح…', incorrectPw:'كلمة المرور غير صحيحة.', noActivity:'لا يوجد نشاط {name} بعد.',
+    sent:'تم الإرسال', received:'تم الاستلام', sendCrypto:'إرسال عملات', sendLead:'التحويلات حقيقية على شبكة الاختبار. تحقق من العنوان والشبكة.',
+    network:'الشبكة', recipient:'عنوان المستلم', recipientEns:'عنوان المستلم أو اسم ENS', recipientPh:'الصق عنوان شبكة اختبار', recipientPhEns:'عنوان 0x أو name.eth', amount:'المبلغ', available:'المتاح: ', max:'الأقصى',
+    reviewSend:'مراجعة وإرسال', resolving:'جارٍ الحل…', resolvingName:'جارٍ حل {name}…', confirmSend:'تأكيد الإرسال', to:'إلى', sendNow:'إرسال الآن', sending:'جارٍ الإرسال…', waiting:'بانتظار التأكيد…', sentTitle:'تم الإرسال', confirmed:'تم تأكيد المعاملة على {network}.', done:'تم', sendFailed:'فشل الإرسال', tryAgain:'حاول مرة أخرى', close:'إغلاق',
+    receiveTitle:'استلام {name}', receiveLead:'شارك عنوان {network} هذا لاستلام {sym}.', copy:'نسخ', getTestnet:'احصل على {sym} للاختبار', cancel:'إلغاء', erase:'مسح', langChanged:'تم تغيير اللغة.'
+  });
+
   const state = {
     keys: null,
     activeChain: 'base',
@@ -18,6 +262,13 @@
     pendingPassword: '',
     language: localStorage.getItem(LANG_KEY) || 'en'
   };
+
+  function t(key, vars) {
+    const dict = I18N[state.language] || I18N.en;
+    let out = (dict && dict[key]) || I18N.en[key] || key;
+    if (vars) Object.keys(vars).forEach((k) => { out = out.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]); });
+    return out;
+  }
 
   const el = {};
   let toastTimer;
@@ -119,7 +370,7 @@
   }
 
   function copyText(text) {
-    const done = () => showToast('Copied to clipboard.');
+    const done = () => showToast(t('copied'));
     const fallback = () => {
       try {
         const area = document.createElement('textarea');
@@ -133,7 +384,7 @@
         area.remove();
         showToast(ok ? 'Copied to clipboard.' : 'Copy failed.');
       } catch (err) {
-        showToast('Copy failed.');
+        showToast(t('copy') + ' failed.');
       }
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -209,19 +460,67 @@
       : state.language === 'de' ? 'Deutsch'
       : state.language === 'ar' ? 'العربية'
       : 'English';
+    document.documentElement.lang = state.language;
+    document.documentElement.dir = state.language === 'ar' ? 'rtl' : 'ltr';
     el.langPickerLabel.textContent = label;
     if (el.welcomeLangLabel) el.welcomeLangLabel.textContent = label;
     document.querySelectorAll('.lang-option').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.lang === state.language);
     });
+    // static gate/app text
+    const set = (id, val) => { const n = document.getElementById(id); if (n && val != null) n.textContent = val; };
+    const setPh = (id, val) => { const n = document.getElementById(id); if (n && val != null) n.placeholder = val; };
+    set('heroLine', t('heroLine')); set('heroLine2', t('heroLine2'));
+    const heroTitle = document.querySelector('.gate-title-hero'); if (heroTitle) heroTitle.textContent = t('heroTitle');
+    set('langContinueBtn', t('continue'));
+    set('createBtn', t('createNew')); set('importBtn', t('importExisting'));
+    set('changeLangText', t('changeLang')); set('gateNote', t('gateNote'));
+    set('unlockPwLabel', t('password')); setPh('unlockPassword', t('unlockPwPh'));
+    set('unlockSubmitBtn', t('unlockBtn')); set('resetWalletBtn', t('resetWallet'));
+    set('unlockChangeLangBtn', '🌐 ' + t('changeLang'));
+    set('createPwLabel', t('setPw')); setPh('createPassword', t('pwPh'));
+    set('createPw2Label', t('confirmPw')); setPh('createPassword2', t('confirmPwPh'));
+    set('genSeedBtn', t('genSeed')); set('backFromCreate', t('back'));
+    set('seedWarn', t('seedWarn')); set('seedSavedText', t('seedSaved'));
+    if (el.finishCreateBtn && el.finishCreateBtn.textContent !== t('creating')) el.finishCreateBtn.textContent = t('createWallet');
+    set('backFromSeed', t('back'));
+    set('importSeedLabel', t('seedPhrase')); setPh('importMnemonic', t('importPh'));
+    set('importPwLabel', t('setPw')); setPh('importPassword', t('pwPh'));
+    set('importPw2Label', t('confirmPw')); setPh('importPassword2', t('confirmPwPh'));
+    set('importSubmitBtn', t('importWallet')); set('backFromImport', t('back'));
+    set('helloLabel', t('hello')); set('networkBadge', t('testnet'));
+    set('announcementText', t('testnetMode'));
+    set('sendActionText', t('send')); set('receiveActionText', t('receive')); set('refreshActionText', t('refresh'));
+    set('yourAssetsTitle', t('yourAssets')); set('refreshBtnText', t('refresh') + ' ↻');
+    set('recentActivityTitle', t('recentActivity')); set('showMoreText', t('showMore'));
+    const loading = document.getElementById('loadingActivityText'); if (loading) loading.textContent = t('loadingActivity');
+    set('walletTitle', t('wallet')); set('walletSubText', t('walletKeys'));
+    set('revealActionBtn', t('revealSeed')); set('lockActionBtn', t('lockWallet'));
+    set('footNoteText', t('allDerived')); set('profileSubText', t('profile'));
+    set('securityTitle', t('security')); set('profileRevealText', t('revealSeed'));
+    set('profilePwText', t('changePassword')); set('profileLockText', t('lockWallet'));
+    set('walletGroupTitle', t('walletGroup')); set('profileNetText', t('netInfo'));
+    set('profileAboutText', t('aboutSupport')); set('profileDeleteText', t('deleteWallet'));
+    set('navHomeText', t('home')); set('navWalletText', t('wallet')); set('navMeText', t('me'));
+    const toggle = document.getElementById('toggleBalance'); if (toggle) toggle.setAttribute('aria-label', t('hideBalance'));
+    // refresh dynamic areas if app is visible
+    if (state.keys) { renderAssets(); updateBalanceCard(); renderWalletChains(); renderHomeHistory(); }
+    // keep gate titles in sync
+    if (el.gate && !el.gate.hidden && !el.languageView.hidden === false) {
+      // will be updated by showGateView on next nav; update current title/sub if visible
+      const titleMap = { welcome:['welcomeTitle','welcomeSub'], unlock:['unlockTitle','unlockSub'], create:['createTitle','createSub'], seed:['seedTitle','seedSub'], import:['importTitle','importSub'] };
+      // detect current view
+      const view = !el.welcomeActions.hidden ? 'welcome' : !el.unlockForm.hidden ? 'unlock' : !el.createForm.hidden ? 'create' : !el.seedReveal.hidden ? 'seed' : !el.importForm.hidden ? 'import' : null;
+      if (view && titleMap[view]) { el.gateTitle.textContent = t(titleMap[view][0]); el.gateSub.textContent = t(titleMap[view][1]); }
+    }
   }
 
   function showFlashNotice(onContinue) {
     openNoticeModal(
       '<div class="notice-mark">⚠</div>' +
-      '<h2>Flash Notice</h2>' +
-      '<p class="lead notice-copy">Never submit your recovery phrase, private key, wallet password or authentication codes. Flash support will never ask for them.</p>' +
-      '<button class="primary-button" id="flashNoticeOk" type="button">I understand</button>',
+      '<h2>' + esc(t('noticeTitle')) + '</h2>' +
+      '<p class="lead notice-copy">' + esc(t('noticeBody')) + '</p>' +
+      '<button class="primary-button" id="flashNoticeOk" type="button">' + esc(t('iUnderstand')) + '</button>',
       (root) => {
         root.querySelector('#flashNoticeOk').onclick = () => {
           closeModal();
@@ -244,6 +543,7 @@
         applyLanguage();
         el.langList.hidden = true;
         el.langPickerBtn.setAttribute('aria-expanded', 'false');
+        showToast(t('langChanged'));
       });
     });
     el.langContinueBtn.addEventListener('click', () => {
@@ -266,8 +566,8 @@
       e.preventDefault();
       const p1 = document.getElementById('createPassword').value;
       const p2 = document.getElementById('createPassword2').value;
-      if (p1.length < 8) return showFormError(el.createError, 'Password must be at least 8 characters.');
-      if (p1 !== p2) return showFormError(el.createError, 'Passwords do not match.');
+      if (p1.length < 8) return showFormError(el.createError, t('pwMin'));
+      if (p1 !== p2) return showFormError(el.createError, t('pwNoMatch'));
       el.createError.hidden = true;
       state.pendingPassword = p1;
       state.pendingPhrase = WalletCore.generateMnemonic(12);
@@ -279,19 +579,19 @@
 
     el.finishCreateBtn.addEventListener('click', async () => {
       el.finishCreateBtn.disabled = true;
-      el.finishCreateBtn.textContent = 'Creating…';
+      el.finishCreateBtn.textContent = t('creating');
       try {
         const keys = await WalletCore.createWallet(state.pendingPhrase, state.pendingPassword);
         state.pendingPhrase = '';
         state.pendingPassword = '';
         showFlashNotice(() => {
           enterApp(keys);
-          showToast('Wallet created.');
+          showToast(t('walletCreated'));
         });
       } catch (err) {
         el.finishCreateBtn.disabled = false;
-        el.finishCreateBtn.textContent = 'Create wallet';
-        showToast(err.message || 'Could not create wallet.');
+        el.finishCreateBtn.textContent = t('createWallet');
+        showToast(err.message || t('couldNotCreate'));
       }
     });
 
@@ -300,21 +600,21 @@
       const phrase = document.getElementById('importMnemonic').value;
       const p1 = document.getElementById('importPassword').value;
       const p2 = document.getElementById('importPassword2').value;
-      if (!WalletCore.isValidMnemonic(phrase)) return showFormError(el.importError, 'That seed phrase is not valid. Check the words and order.');
-      if (p1.length < 8) return showFormError(el.importError, 'Password must be at least 8 characters.');
-      if (p1 !== p2) return showFormError(el.importError, 'Passwords do not match.');
+      if (!WalletCore.isValidMnemonic(phrase)) return showFormError(el.importError, t('badPhrase'));
+      if (p1.length < 8) return showFormError(el.importError, t('pwMin'));
+      if (p1 !== p2) return showFormError(el.importError, t('pwNoMatch'));
       el.importError.hidden = true;
       const btn = e.submitter || e.target.querySelector('button[type="submit"]');
-      if (btn) { btn.disabled = true; btn.textContent = 'Importing…'; }
+      if (btn) { btn.disabled = true; btn.textContent = t('importing'); }
       try {
         const keys = await WalletCore.createWallet(WalletCore.normalizePhrase(phrase), p1);
         showFlashNotice(() => {
           enterApp(keys);
-          showToast('Wallet imported.');
+          showToast(t('walletImported'));
         });
       } catch (err) {
-        showFormError(el.importError, err.message || 'Could not import wallet.');
-        if (btn) { btn.disabled = false; btn.textContent = 'Import wallet'; }
+        showFormError(el.importError, err.message || t('couldNotImport'));
+        if (btn) { btn.disabled = false; btn.textContent = t('importWallet'); }
       }
     });
 
@@ -323,14 +623,14 @@
       const password = document.getElementById('unlockPassword').value;
       const btn = e.target.querySelector('button[type="submit"]');
       btn.disabled = true;
-      btn.textContent = 'Unlocking…';
+      btn.textContent = t('unlocking');
       try {
         const keys = await WalletCore.unlock(password);
         enterApp(keys);
       } catch (err) {
-        showFormError(el.unlockError, err.message || 'Could not unlock.');
+        showFormError(el.unlockError, err.message || t('couldNotUnlock'));
         btn.disabled = false;
-        btn.textContent = 'Unlock wallet';
+        btn.textContent = t('unlockBtn');
       }
     });
 
@@ -346,7 +646,7 @@
             WalletCore.deleteWallet();
             closeModal();
             showGateView('welcome');
-            showToast('Wallet erased from this device.');
+            showToast(t('walletErased'));
           };
         }
       );
@@ -475,7 +775,7 @@
     const conf = Chains.config[chain];
     const balance = state.balances[chain];
     el.activeIcon.textContent = coinIcon(chain);
-    el.balanceLabel.textContent = conf.name + ' balance';
+    el.balanceLabel.textContent = conf.name + ' ' + t('balance');
     el.ngnBalance.textContent = conf.network + ' · ' + conf.symbol;
     let value = '0.0000';
     if (balance) value = balance.loading ? '…' : balance.formatted;
@@ -513,7 +813,7 @@
     const incoming = item.direction === 'in';
     return '<a class="history-item" href="' + esc(url) + '" target="_blank" rel="noopener">' +
       '<span class="history-icon ' + item.direction + '">' + (incoming ? '↓' : '↑') + '</span>' +
-      '<span class="history-main"><strong>' + (incoming ? 'Received' : 'Sent') + ' ' + conf.name + '</strong>' +
+      '<span class="history-main"><strong>' + (incoming ? t('received') : t('sent')) + ' ' + conf.name + '</strong>' +
       '<small>' + esc(timeAgo(item.timestamp)) + (item.address ? ' · ' + esc(shortAddr(item.address, 5)) : '') + '</small></span>' +
       '<span class="history-amount ' + item.direction + '">' + (incoming ? '+' : '−') + trimAmount(item.amount) +
       '<small>' + esc(item.symbol) + (item.success === false ? ' · failed' : '') + '</small></span>' +
@@ -524,11 +824,11 @@
     const chain = state.activeChain;
     const items = state.history[chain];
     if (!items) {
-      el.homeHistory.innerHTML = '<div class="empty-state">Loading activity…</div>';
+      el.homeHistory.innerHTML = '<div class="empty-state">' + esc(t('loadingActivity')) + '</div>';
       return;
     }
     if (!items.length) {
-      el.homeHistory.innerHTML = '<div class="empty-state">No ' + Chains.config[chain].name + ' activity yet.</div>';
+      el.homeHistory.innerHTML = '<div class="empty-state">' + esc(t('noActivity', {name: Chains.config[chain].name})) + '</div>';
       return;
     }
     el.homeHistory.innerHTML = items.slice(0, 5).map(historyItemHtml).join('');
@@ -575,9 +875,9 @@
 
   async function refreshWithToast() {
     if (!state.keys) return;
-    showToast('Refreshing balances…');
+    showToast(t('refreshing'));
     await refreshAll();
-    showToast('Balances updated.');
+    showToast(t('refreshed'));
   }
 
   /* ============================ modal ============================ */
@@ -615,16 +915,16 @@
       Chains.config[c].name + ' · ' + Chains.config[c].network + '</option>'
     )).join('');
 
-    const html = '<h2>Send crypto</h2>' +
-      '<p class="lead">Transfers are real on testnet. Double-check the address and network.</p>' +
-      '<div class="field"><label>Network</label><select id="sendChain">' + options + '</select></div>' +
-      '<div class="field"><label id="sendToLabel">Recipient address</label><input id="sendTo" autocomplete="off" spellcheck="false" placeholder="Address or name.eth"><div class="ens-hint" id="sendResolved" hidden></div></div>' +
-      '<div class="field"><label>Amount</label><div class="amount-row">' +
+    const html = '<h2>' + esc(t('sendCrypto')) + '</h2>' +
+      '<p class="lead">' + esc(t('sendLead')) + '</p>' +
+      '<div class="field"><label>' + esc(t('network')) + '</label><select id="sendChain">' + options + '</select></div>' +
+      '<div class="field"><label id="sendToLabel">' + esc(t('recipient')) + '</label><input id="sendTo" autocomplete="off" spellcheck="false" placeholder="' + esc(t('recipientPhEns')) + '"><div class="ens-hint" id="sendResolved" hidden></div></div>' +
+      '<div class="field"><label>' + esc(t('amount')) + '</label><div class="amount-row">' +
       '<input id="sendAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="0.0">' +
-      '<button class="copy-btn" id="sendMax" type="button">Max</button></div></div>' +
-      '<div class="meta-row"><span id="sendAvail">Available: —</span><span id="sendSymbol"></span></div>' +
+      '<button class="copy-btn" id="sendMax" type="button">' + esc(t('max')) + '</button></div></div>' +
+      '<div class="meta-row"><span id="sendAvail">' + esc(t('available')) + '—</span><span id="sendSymbol"></span></div>' +
       '<div class="status err" id="sendStatus" hidden></div>' +
-      '<button class="primary-button" id="sendSubmit" type="button">Review &amp; send</button>';
+      '<button class="primary-button" id="sendSubmit" type="button">' + esc(t('reviewSend')) + '</button>';
 
     openModal(html, (root) => {
       const chainSelect = root.querySelector('#sendChain');
@@ -643,11 +943,11 @@
         active = chainSelect.value;
         const conf = Chains.config[active];
         const balance = state.balances[active];
-        availEl.textContent = 'Available: ' + (balance ? balance.formatted : '—');
+        availEl.textContent = t('available') + (balance ? balance.formatted : '—');
         symbolEl.textContent = conf.symbol;
         const evm = active === 'base';
-        toLabel.textContent = evm ? 'Recipient address or ENS name' : 'Recipient address';
-        toInput.placeholder = evm ? '0x address or name.eth' : 'Paste a ' + conf.network + ' address';
+        toLabel.textContent = evm ? t('recipientEns') : t('recipient');
+        toInput.placeholder = evm ? t('recipientPhEns') : t('recipientPh');
         if (!evm) {
           resolvedEl.hidden = true;
           delete toInput.dataset.resolved;
@@ -664,7 +964,7 @@
           return null;
         }
         resolvedEl.className = 'ens-hint';
-        resolvedEl.textContent = 'Resolving ' + value + '…';
+        resolvedEl.textContent = t('resolvingName', {name: value});
         resolvedEl.hidden = false;
         try {
           const address = await Ens.resolve(value);
@@ -691,13 +991,13 @@
       maxBtn.addEventListener('click', () => {
         const conf = Chains.config[active];
         const balance = state.balances[active];
-        if (!balance || balance.loading) return showToast('Balance still loading.');
+        if (!balance || balance.loading) return showToast(t('balLoading'));
         let max = Number(balance.value) || 0;
         if (active === 'base') max = Math.max(0, max - 0.0002);
         else if (active === 'solana') max = Math.max(0, max - 0.00005);
         else if (active === 'stellar') max = Math.max(0, max - 1);
         amountInput.value = max > 0 ? String(Math.floor(max * 1e6) / 1e6) : '0';
-        if (max <= 0) showToast('Not enough ' + conf.symbol + ' to cover fees.');
+        if (max <= 0) showToast(t('notEnough', {sym: conf.symbol}));
       });
 
       submitBtn.addEventListener('click', async () => {
@@ -713,7 +1013,7 @@
           } else {
             const original = submitBtn.textContent;
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Resolving…';
+            submitBtn.textContent = t('resolving');
             try {
               to = await Ens.resolve(entered);
             } catch (err) {
@@ -727,14 +1027,14 @@
           label = entered;
         }
         if (!Chains.validateAddress(active, to)) {
-          return showSendStatus(statusEl, 'err', 'Enter a valid ' + conf.name + ' (' + conf.network + ') address' + (active === 'base' ? ' or ENS name' : '') + '.');
+          return showSendStatus(statusEl, 'err', active === 'base' ? t('enterValidEns', {name: conf.name, network: conf.network}) : t('enterValid', {name: conf.name, network: conf.network}));
         }
         if (!Number.isFinite(amount) || amount <= 0) {
-          return showSendStatus(statusEl, 'err', 'Enter an amount greater than zero.');
+          return showSendStatus(statusEl, 'err', t('enterAmount'));
         }
         const balance = state.balances[active];
         if (balance && !balance.loading && amount > Number(balance.value)) {
-          return showSendStatus(statusEl, 'err', 'Amount exceeds your balance of ' + balance.formatted + ' ' + conf.symbol + '.');
+          return showSendStatus(statusEl, 'err', t('exceeds', {bal: balance.formatted, sym: conf.symbol}));
         }
         renderSendConfirm(root, active, to, amount, label);
       });
@@ -752,38 +1052,38 @@
     const toCell = label
       ? esc(label) + '<br><small style="color:#777;word-break:break-all">' + esc(to) + '</small>'
       : esc(to);
-    root.innerHTML = '<h2>Confirm send</h2>' +
-      '<div class="key-value"><span>Network</span><span>' + conf.network + '</span></div>' +
-      '<div class="key-value"><span>To</span><span>' + toCell + '</span></div>' +
-      '<div class="key-value"><span>Amount</span><span>' + trimAmount(amount) + ' ' + conf.symbol + '</span></div>' +
-      '<div class="status info">This broadcasts a real ' + conf.name + ' testnet transaction. Gas/fees apply.</div>' +
-      '<div class="actions"><button class="secondary-button" id="sendBack" type="button">Back</button>' +
-      '<button class="primary-button" id="sendGo" type="button">Send now</button></div>';
+    root.innerHTML = '<h2>' + esc(t('confirmSend')) + '</h2>' +
+      '<div class="key-value"><span>' + esc(t('network')) + '</span><span>' + conf.network + '</span></div>' +
+      '<div class="key-value"><span>' + esc(t('to')) + '</span><span>' + toCell + '</span></div>' +
+      '<div class="key-value"><span>' + esc(t('amount')) + '</span><span>' + trimAmount(amount) + ' ' + conf.symbol + '</span></div>' +
+      '<div class="status info">' + esc(t('broadcastInfo', {name: conf.name})) + '</div>' +
+      '<div class="actions"><button class="secondary-button" id="sendBack" type="button">' + esc(t('back')) + '</button>' +
+      '<button class="primary-button" id="sendGo" type="button">' + esc(t('sendNow')) + '</button></div>';
     root.querySelector('#sendBack').onclick = () => openSendModal(chain);
     root.querySelector('#sendGo').onclick = () => performSend(root, chain, to, amount);
   }
 
   async function performSend(root, chain, to, amount) {
     const conf = Chains.config[chain];
-    root.innerHTML = '<h2>Sending…</h2>' +
-      '<p class="lead">Broadcasting your ' + conf.name + ' transfer. This can take a few seconds.</p>' +
-      '<div class="status info"><span class="spin"></span> Waiting for confirmation…</div>';
+    root.innerHTML = '<h2>' + esc(t('sending')) + '</h2>' +
+      '<p class="lead">' + esc(t('sendingLead', {name: conf.name})) + '</p>' +
+      '<div class="status info"><span class="spin"></span> ' + esc(t('waiting')) + '</div>';
     try {
       const hash = await Chains.send(chain, state.keys, to, amount);
-      root.innerHTML = '<h2>Sent</h2>' +
-        '<div class="status ok">Transaction confirmed on ' + conf.network + '.</div>' +
-        '<div class="key-value"><span>Amount</span><span>' + esc(trimAmount(amount)) + ' ' + conf.symbol + '</span></div>' +
-        '<div class="key-value"><span>Tx hash</span><span>' + esc(shortAddr(hash, 8)) + '</span></div>' +
-        '<a class="primary-button" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="' + esc(conf.txUrl(hash)) + '" target="_blank" rel="noopener">View on ' + conf.explorerName + '</a>' +
-        '<button class="link-button" id="sendDone" type="button">Done</button>';
+      root.innerHTML = '<h2>' + esc(t('sentTitle')) + '</h2>' +
+        '<div class="status ok">' + esc(t('confirmed', {network: conf.network})) + '</div>' +
+        '<div class="key-value"><span>' + esc(t('amount')) + '</span><span>' + esc(trimAmount(amount)) + ' ' + conf.symbol + '</span></div>' +
+        '<div class="key-value"><span>' + esc(t('txHash')) + '</span><span>' + esc(shortAddr(hash, 8)) + '</span></div>' +
+        '<a class="primary-button" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="' + esc(conf.txUrl(hash)) + '" target="_blank" rel="noopener">' + esc(t('viewOn', {name: conf.explorerName})) + '</a>' +
+        '<button class="link-button" id="sendDone" type="button">' + esc(t('done')) + '</button>';
       root.querySelector('#sendDone').onclick = closeModal;
-      showToast('Transaction sent.');
+      showToast(t('txSent'));
       refreshAll();
     } catch (err) {
-      root.innerHTML = '<h2>Send failed</h2>' +
+      root.innerHTML = '<h2>' + esc(t('sendFailed')) + '</h2>' +
         '<div class="status err">' + esc(humanizeError(err)) + '</div>' +
-        '<button class="primary-button" id="sendRetry" type="button">Try again</button>' +
-        '<button class="link-button" id="sendCancel" type="button">Close</button>';
+        '<button class="primary-button" id="sendRetry" type="button">' + esc(t('tryAgain')) + '</button>' +
+        '<button class="link-button" id="sendCancel" type="button">' + esc(t('close')) + '</button>';
       root.querySelector('#sendRetry').onclick = () => openSendModal(chain);
       root.querySelector('#sendCancel').onclick = closeModal;
     }
@@ -795,12 +1095,12 @@
     if (!state.keys) return;
     const conf = Chains.config[chain];
     const address = addressList()[chain];
-    const html = '<h2>Receive ' + conf.name + '</h2>' +
-      '<p class="lead">Share this ' + conf.network + ' address to receive ' + conf.symbol + '.</p>' +
+    const html = '<h2>' + esc(t('receiveTitle', {name: conf.name})) + '</h2>' +
+      '<p class="lead">' + esc(t('receiveLead', {network: conf.network, sym: conf.symbol})) + '</p>' +
       '<div class="qr-wrap" id="receiveQr"></div>' +
       '<div class="address-box"><code>' + esc(address) + '</code>' +
-      '<button class="copy-btn" data-copy="' + esc(address) + '" id="receiveCopy" type="button">Copy</button></div>' +
-      '<button class="secondary-button" id="receiveFaucet" type="button">Get testnet ' + conf.symbol + '</button>';
+      '<button class="copy-btn" data-copy="' + esc(address) + '" id="receiveCopy" type="button">' + esc(t('copy')) + '</button></div>' +
+      '<button class="secondary-button" id="receiveFaucet" type="button">' + esc(t('getTestnet', {sym: conf.symbol})) + '</button>';
 
     openModal(html, (root) => {
       const qrNode = root.querySelector('#receiveQr');
@@ -820,10 +1120,10 @@
     const address = addressList()[chain];
     if (chain === 'base') {
       window.open(conf.faucet, '_blank', 'noopener');
-      showToast('Opened the Base Sepolia faucet.');
+      showToast(t('openFaucet'));
       return;
     }
-    showToast('Requesting testnet funds…');
+    showToast(t('faucetRequested'));
     try {
       const result = await Chains.faucet(chain, address);
       showToast(result.hash ? 'Airdrop requested. It may take a moment to arrive.' : 'Faucet funded your account.');
@@ -894,7 +1194,7 @@
         try {
           state.keys = await WalletCore.changePassword(oldPw, n1);
           closeModal();
-          showToast('Password updated.');
+          showToast(t('pwChanged'));
         } catch (err) {
           errEl.textContent = err.message || 'Could not update password.';
           errEl.hidden = false;
@@ -930,7 +1230,7 @@
         closeModal();
         el.appShell.hidden = true;
         showGateView('welcome');
-        showToast('Wallet deleted.');
+        showToast(t('walletErased'));
       };
     });
   }

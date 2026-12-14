@@ -19,8 +19,8 @@
 
       <div id="languageView" hidden>
         <h1 class="gate-title-hero">FLASH WALLET</h1>
-        <p class="gate-sub hero-line">You are one flash away from receiving your token</p>
-        <p class="gate-sub hero-line-muted">Kindly select your language in a flash.</p>
+        <p class="gate-sub hero-line" id="heroLine">You are one flash away from receiving your token</p>
+        <p class="gate-sub hero-line-muted" id="heroLine2">Kindly select your language in a flash.</p>
 
         <button class="lang-picker" id="langPickerBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
           <span class="lang-globe" aria-hidden="true">🌐</span>
@@ -45,47 +45,47 @@
       <div id="welcomeActions" hidden>
         <button class="primary-button" id="createBtn" type="button">Create new wallet</button>
         <button class="secondary-button" id="importBtn" type="button">Import existing wallet</button>
-        <button class="link-button" id="changeLangBtn" type="button">🌐 <span id="welcomeLangLabel">English</span> · Change language</button>
-        <p class="gate-note">Your seed phrase is encrypted on this device. We never see it.</p>
+        <button class="link-button" id="changeLangBtn" type="button">🌐 <span id="welcomeLangLabel">English</span> · <span id="changeLangText">Change language</span></button>
+        <p class="gate-note" id="gateNote">Your seed phrase is encrypted on this device. We never see it.</p>
       </div>
 
       <form id="unlockForm" class="gate-form" hidden>
-        <label for="unlockPassword">Password</label>
-        <input type="password" id="unlockPassword" autocomplete="current-password" placeholder="Enter your wallet password">
+        <label for="unlockPassword" id="unlockPwLabel">Password</label>
+        <input type="password" id="unlockPassword" autocomplete="current-password" placeholder="Enter your wallet password" idph="unlockPwPh">
         <p class="form-error" id="unlockError" hidden></p>
-        <button class="primary-button" type="submit">Unlock wallet</button>
-        <button class="link-button" type="button" data-gate-lang>🌐 Change language</button>
+        <button class="primary-button" type="submit" id="unlockSubmitBtn">Unlock wallet</button>
+        <button class="link-button" type="button" data-gate-lang id="unlockChangeLangBtn">🌐 Change language</button>
         <button class="link-button" type="button" id="resetWalletBtn">Reset wallet (erases this device)</button>
       </form>
 
       <form id="createForm" class="gate-form" hidden>
-        <label for="createPassword">Set a password</label>
+        <label for="createPassword" id="createPwLabel">Set a password</label>
         <input type="password" id="createPassword" autocomplete="new-password" placeholder="At least 8 characters">
-        <label for="createPassword2">Confirm password</label>
+        <label for="createPassword2" id="createPw2Label">Confirm password</label>
         <input type="password" id="createPassword2" autocomplete="new-password" placeholder="Repeat your password">
         <p class="form-error" id="createError" hidden></p>
-        <button class="primary-button" type="submit">Generate seed phrase</button>
-        <button class="link-button" type="button" data-gate-back>Back</button>
+        <button class="primary-button" type="submit" id="genSeedBtn">Generate seed phrase</button>
+        <button class="link-button" type="button" data-gate-back id="backFromCreate">Back</button>
       </form>
 
       <div id="seedReveal" hidden>
-        <p class="warn">Write these words down in order. Anyone with them controls your wallet.</p>
+        <p class="warn" id="seedWarn">Write these words down in order. Anyone with them controls your wallet.</p>
         <div class="seed-grid" id="seedGrid"></div>
-        <label class="check"><input type="checkbox" id="seedSaved"> I have safely stored my seed phrase</label>
+        <label class="check"><input type="checkbox" id="seedSaved"> <span id="seedSavedText">I have safely stored my seed phrase</span></label>
         <button class="primary-button" id="finishCreateBtn" type="button" disabled>Create wallet</button>
-        <button class="link-button" type="button" data-gate-back>Back</button>
+        <button class="link-button" type="button" data-gate-back id="backFromSeed">Back</button>
       </div>
 
       <form id="importForm" class="gate-form" hidden>
-        <label for="importMnemonic">Seed phrase</label>
+        <label for="importMnemonic" id="importSeedLabel">Seed phrase</label>
         <textarea id="importMnemonic" rows="3" autocomplete="off" spellcheck="false" placeholder="Enter your 12 or 24 words"></textarea>
-        <label for="importPassword">Set a password</label>
+        <label for="importPassword" id="importPwLabel">Set a password</label>
         <input type="password" id="importPassword" autocomplete="new-password" placeholder="At least 8 characters">
-        <label for="importPassword2">Confirm password</label>
+        <label for="importPassword2" id="importPw2Label">Confirm password</label>
         <input type="password" id="importPassword2" autocomplete="new-password" placeholder="Repeat your password">
         <p class="form-error" id="importError" hidden></p>
-        <button class="primary-button" type="submit">Import wallet</button>
-        <button class="link-button" type="button" data-gate-back>Back</button>
+        <button class="primary-button" type="submit" id="importSubmitBtn">Import wallet</button>
+        <button class="link-button" type="button" data-gate-back id="backFromImport">Back</button>
       </form>
     </div>
   </div>
@@ -94,14 +94,14 @@
   <div class="app-shell" id="appShell" hidden>
     <header class="topbar">
       <div class="brand-mark" aria-hidden="true">✳</div>
-      <div class="greeting"><span>Hello,</span> <strong id="greetingName">David</strong></div>
-      <span class="network-badge">TESTNET</span>
+      <div class="greeting"><span id="helloLabel">Hello,</span> <strong id="greetingName">David</strong></div>
+      <span class="network-badge" id="networkBadge">TESTNET</span>
     </header>
 
     <main id="appMain">
       <!-- HOME -->
       <section class="screen active" id="homeScreen" aria-label="Home">
-        <div class="announcement"><span class="announcement-icon">◈</span> Testnet mode — these funds have no real value.</div>
+        <div class="announcement"><span class="announcement-icon">◈</span> <span id="announcementText">Testnet mode — these funds have no real value.</span></div>
 
         <section class="balance-card">
           <div class="chain-pills" id="chainPills">
@@ -110,65 +110,65 @@
             <button class="chain-pill" data-chain="stellar" type="button">Stellar</button>
           </div>
           <div class="balance-label"><span class="chain-stack" id="activeIcon">▰</span> <span id="balanceLabel">Base balance</span></div>
-          <div class="balance-amount"><span id="balanceValue">0.0000</span> <button class="reveal-btn" id="toggleBalance" type="button" aria-label="Hide balance">◉</button></div>
+          <div class="balance-amount"><span id="balanceValue">0.0000</span> <button class="reveal-btn" id="toggleBalance" type="button" aria-label="Hide balance" id-aria="hideBalance">◉</button></div>
           <div class="balance-ngn" id="ngnBalance">Base Sepolia · ETH</div>
           <div class="quick-actions">
-            <button class="action-btn" data-action="send"><span>➤</span> Send</button>
-            <button class="action-btn" data-action="receive"><span>◢</span> Receive</button>
-            <button class="action-btn" data-action="refresh"><span>↻</span> Refresh</button>
+            <button class="action-btn" data-action="send"><span>➤</span> <span id="sendActionText">Send</span></button>
+            <button class="action-btn" data-action="receive"><span>◢</span> <span id="receiveActionText">Receive</span></button>
+            <button class="action-btn" data-action="refresh"><span>↻</span> <span id="refreshActionText">Refresh</span></button>
           </div>
         </section>
 
         <div class="section-heading">
-          <h2>Your Assets</h2>
-          <button class="text-button" data-action="refresh">Refresh ↻</button>
+          <h2 id="yourAssetsTitle">Your Assets</h2>
+          <button class="text-button" data-action="refresh" id="refreshBtnText">Refresh ↻</button>
         </div>
         <div class="asset-grid" id="assetGrid"></div>
 
         <section class="transactions">
-          <div class="section-heading"><h2>Recent Activity</h2><button class="text-button" data-action="transactions">Show more ›</button></div>
-          <div id="homeHistory" class="history-list"><div class="empty-state">Loading activity…</div></div>
+          <div class="section-heading"><h2 id="recentActivityTitle">Recent Activity</h2><button class="text-button" data-action="transactions" id="showMoreText">Show more ›</button></div>
+          <div id="homeHistory" class="history-list"><div class="empty-state" id="loadingActivityText">Loading activity…</div></div>
         </section>
       </section>
 
       <!-- WALLET -->
       <section class="screen" id="walletScreen" aria-label="Wallet">
-        <div class="page-title"><h1>Wallet</h1><p>Your keys live on this device. Back them up safely.</p></div>
+        <div class="page-title"><h1 id="walletTitle">Wallet</h1><p id="walletSubText">Your keys live on this device. Back them up safely.</p></div>
 
         <div class="wallet-actions-row">
-          <button class="secondary-button" data-action="reveal">Reveal seed phrase</button>
-          <button class="secondary-button" data-action="lock">Lock wallet</button>
+          <button class="secondary-button" data-action="reveal" id="revealActionBtn">Reveal seed phrase</button>
+          <button class="secondary-button" data-action="lock" id="lockActionBtn">Lock wallet</button>
         </div>
 
         <div id="walletChains"></div>
 
-        <p class="foot-note">All three accounts are derived from one seed phrase. Testnet only.</p>
+        <p class="foot-note" id="footNoteText">All three accounts are derived from one seed phrase. Testnet only.</p>
       </section>
 
       <!-- ME -->
       <section class="screen" id="meScreen" aria-label="Profile">
-        <div class="profile-header"><div class="avatar">D</div><h1 id="profileName">David</h1><p>Local non-custodial wallet</p></div>
+        <div class="profile-header"><div class="avatar">D</div><h1 id="profileName">David</h1><p id="profileSubText">Local non-custodial wallet</p></div>
 
         <div class="profile-group">
-          <h3>Security</h3>
-          <button class="profile-row" data-action="reveal"><span>⚿</span> Reveal seed phrase <b>›</b></button>
-          <button class="profile-row" data-action="password"><span>⌘</span> Change password <b>›</b></button>
-          <button class="profile-row" data-action="lock"><span>▣</span> Lock wallet <b>›</b></button>
+          <h3 id="securityTitle">Security</h3>
+          <button class="profile-row" data-action="reveal"><span>⚿</span> <span id="profileRevealText">Reveal seed phrase</span> <b>›</b></button>
+          <button class="profile-row" data-action="password"><span>⌘</span> <span id="profilePwText">Change password</span> <b>›</b></button>
+          <button class="profile-row" data-action="lock"><span>▣</span> <span id="profileLockText">Lock wallet</span> <b>›</b></button>
         </div>
 
         <div class="profile-group">
-          <h3>Wallet</h3>
-          <button class="profile-row" data-action="networks"><span>◈</span> Network information <b>›</b></button>
-          <button class="profile-row" data-action="about"><span>☏</span> About &amp; support <b>›</b></button>
-          <button class="profile-row danger" data-action="delete"><span>␡</span> Delete wallet <b>›</b></button>
+          <h3 id="walletGroupTitle">Wallet</h3>
+          <button class="profile-row" data-action="networks"><span>◈</span> <span id="profileNetText">Network information</span> <b>›</b></button>
+          <button class="profile-row" data-action="about"><span>☏</span> <span id="profileAboutText">About &amp; support</span> <b>›</b></button>
+          <button class="profile-row danger" data-action="delete"><span>␡</span> <span id="profileDeleteText">Delete wallet</span> <b>›</b></button>
         </div>
       </section>
     </main>
 
     <nav class="bottom-nav" aria-label="Main navigation">
-      <button class="nav-item active" data-screen="home"><span>⌂</span><small>Home</small></button>
-      <button class="nav-item" data-screen="wallet"><span>▣</span><small>Wallet</small></button>
-      <button class="nav-item" data-screen="me"><span>♟</span><small>Me</small></button>
+      <button class="nav-item active" data-screen="home"><span>⌂</span><small id="navHomeText">Home</small></button>
+      <button class="nav-item" data-screen="wallet"><span>▣</span><small id="navWalletText">Wallet</small></button>
+      <button class="nav-item" data-screen="me"><span>♟</span><small id="navMeText">Me</small></button>
     </nav>
   </div>
 
