@@ -190,3 +190,7 @@ h2 { margin:0; font-size:21px; letter-spacing:-.5px; }
 .lang-option:hover, .lang-option.active { background: #151515; color: #fff; }
 .notice-mark { width: 58px; height: 58px; border-radius: 18px; background: #251c07; color: #f0b429; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 14px; border: 1px solid #5a4512; }
 .notice-copy { color: #d5d5d5; font-size: 15px; line-height: 1.7; margin-bottom: 18px; }
+
+/* spacing */
+#changeLangBtn { margin-top: 10px; }
+#unlockChangeLangBtn { margin-top: 4px; }
