@@ -257,6 +257,9 @@
     document.querySelectorAll('[data-gate-back]').forEach((btn) => {
       btn.addEventListener('click', () => showGateView('welcome'));
     });
+    document.querySelectorAll('[data-gate-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => showGateView('language'));
+    });
     el.seedSaved.addEventListener('change', (e) => { el.finishCreateBtn.disabled = !e.target.checked; });
 
     document.getElementById('createForm').addEventListener('submit', (e) => {
