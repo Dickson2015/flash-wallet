@@ -51,7 +51,7 @@
       'greetingName', 'profileName', 'assetGrid', 'walletChains', 'homeHistory', 'balanceValue',
       'ngnBalance', 'balanceLabel', 'activeIcon', 'toggleBalance', 'modalBackdrop', 'modalContent',
       'modalClose', 'toast', 'chainPills',
-      'languageView', 'langPickerBtn', 'langPickerLabel', 'langList', 'langContinueBtn'
+      'languageView', 'langPickerBtn', 'langPickerLabel', 'langList', 'langContinueBtn', 'changeLangBtn', 'welcomeLangLabel'
     ];
     ids.forEach((id) => { el[id] = document.getElementById(id); });
   }
@@ -210,6 +210,7 @@
       : state.language === 'ar' ? 'العربية'
       : 'English';
     el.langPickerLabel.textContent = label;
+    if (el.welcomeLangLabel) el.welcomeLangLabel.textContent = label;
     document.querySelectorAll('.lang-option').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.lang === state.language);
     });
@@ -249,6 +250,7 @@
       localStorage.setItem(LANG_KEY, state.language);
       showGateView('welcome');
     });
+    el.changeLangBtn.addEventListener('click', () => showGateView('language'));
 
     el.createBtn.addEventListener('click', () => showGateView('create'));
     el.importBtn.addEventListener('click', () => showGateView('import'));
