@@ -175,3 +175,18 @@ h2 { margin:0; font-size:21px; letter-spacing:-.5px; }
 .ens-hint { margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--muted); word-break: break-all; }
 .ens-hint.ok { color: var(--green); }
 .ens-hint.err { color: var(--red); }
+
+/* Language / notice */
+.gate-title-hero { font-size: 38px; line-height: 1.05; letter-spacing: 2px; text-align: center; margin: 10px 0 18px; }
+.hero-line { color: #d7d7d7; font-size: 15px; margin-bottom: 8px; }
+.hero-line-muted { margin-bottom: 24px; }
+.lang-picker { width: 100%; border: 1px solid #2a2a2a; background: #0d0d0d; color: #f2f2f2; border-radius: 999px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; font-size: 16px; margin: 0 0 10px; cursor: pointer; }
+.lang-globe { font-size: 22px; line-height: 1; }
+#langPickerLabel { flex: 1; text-align: left; font-weight: 700; }
+.lang-caret { color: #999; font-size: 14px; }
+.lang-list { border: 1px solid #242424; border-radius: 16px; overflow: hidden; margin: 0 0 16px; background: #0b0b0b; }
+.lang-option { width: 100%; padding: 14px 16px; text-align: left; background: transparent; color: #ddd; border: 0; border-bottom: 1px solid #1d1d1d; font-size: 15px; cursor: pointer; }
+.lang-option:last-child { border-bottom: 0; }
+.lang-option:hover, .lang-option.active { background: #151515; color: #fff; }
+.notice-mark { width: 58px; height: 58px; border-radius: 18px; background: #251c07; color: #f0b429; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 14px; border: 1px solid #5a4512; }
+.notice-copy { color: #d5d5d5; font-size: 15px; line-height: 1.7; margin-bottom: 18px; }

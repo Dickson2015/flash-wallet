@@ -16,8 +16,31 @@
   <div class="gate" id="gate">
     <div class="gate-card">
       <div class="brand-mark" aria-hidden="true">✳</div>
-      <h1 id="gateTitle">Flash Wallet</h1>
-      <p class="gate-sub" id="gateSub">Non-custodial · Testnet only</p>
+
+      <div id="languageView" hidden>
+        <h1 class="gate-title-hero">FLASH WALLET</h1>
+        <p class="gate-sub hero-line">You are one flash away from receiving your token</p>
+        <p class="gate-sub hero-line-muted">Kindly select your language in a flash.</p>
+
+        <button class="lang-picker" id="langPickerBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="lang-globe" aria-hidden="true">🌐</span>
+          <span id="langPickerLabel">English</span>
+          <span class="lang-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="lang-list" id="langList" hidden role="listbox" aria-label="Select language">
+          <button class="lang-option" type="button" data-lang="en" data-lang-label="English">English</button>
+          <button class="lang-option" type="button" data-lang="es" data-lang-label="Español">Español</button>
+          <button class="lang-option" type="button" data-lang="fr" data-lang-label="Français">Français</button>
+          <button class="lang-option" type="button" data-lang="pt" data-lang-label="Português">Português</button>
+          <button class="lang-option" type="button" data-lang="de" data-lang-label="Deutsch">Deutsch</button>
+          <button class="lang-option" type="button" data-lang="ar" data-lang-label="العربية">العربية</button>
+        </div>
+
+        <button class="primary-button" id="langContinueBtn" type="button">Continue</button>
+      </div>
+
+      <h1 id="gateTitle" hidden>Flash Wallet</h1>
+      <p class="gate-sub" id="gateSub" hidden>Non-custodial · Testnet only</p>
 
       <div id="welcomeActions" hidden>
         <button class="primary-button" id="createBtn" type="button">Create new wallet</button>

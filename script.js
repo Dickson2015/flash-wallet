@@ -6,6 +6,8 @@
 (function () {
   'use strict';
 
+  const LANG_KEY = 'ncw.lang';
+
   const state = {
     keys: null,
     activeChain: 'base',
@@ -13,7 +15,8 @@
     history: {},
     balanceVisible: true,
     pendingPhrase: '',
-    pendingPassword: ''
+    pendingPassword: '',
+    language: localStorage.getItem(LANG_KEY) || 'en'
   };
 
   const el = {};
@@ -30,8 +33,10 @@
     }
     bindGate();
     bindApp();
+    applyLanguage();
     if (WalletCore.walletExists()) showGateView('unlock');
-    else showGateView('welcome');
+    else if (localStorage.getItem(LANG_KEY)) showGateView('welcome');
+    else showGateView('language');
   }
 
   function libsReady() {
@@ -45,7 +50,8 @@
       'importError', 'unlockError', 'createBtn', 'importBtn', 'resetWalletBtn', 'appShell',
       'greetingName', 'profileName', 'assetGrid', 'walletChains', 'homeHistory', 'balanceValue',
       'ngnBalance', 'balanceLabel', 'activeIcon', 'toggleBalance', 'modalBackdrop', 'modalContent',
-      'modalClose', 'toast', 'chainPills'
+      'modalClose', 'toast', 'chainPills',
+      'languageView', 'langPickerBtn', 'langPickerLabel', 'langList', 'langContinueBtn'
     ];
     ids.forEach((id) => { el[id] = document.getElementById(id); });
   }
@@ -156,15 +162,20 @@
   function showGateView(view) {
     el.gate.hidden = false;
     el.appShell.hidden = true;
+    el.languageView.hidden = view !== 'language';
     el.welcomeActions.hidden = view !== 'welcome';
     el.unlockForm.hidden = view !== 'unlock';
     el.createForm.hidden = view !== 'create';
     el.seedReveal.hidden = view !== 'seed';
     el.importForm.hidden = view !== 'import';
 
+    const isLanguage = view === 'language';
+    el.gateTitle.hidden = isLanguage;
+    el.gateSub.hidden = isLanguage;
+
     const titles = {
-      welcome: ['Flash wallet', 'Non-custodial · Testnet only'],
-      unlock: ['Welcome back', 'Unlock your non-custodial wallet'],
+      welcome: ['Flash Wallet', 'Non-custodial · Testnet only'],
+      unlock: ['Welcome back', 'Unlock your wallet'],
       create: ['Create wallet', 'Choose a password to encrypt your seed phrase'],
       seed: ['Your seed phrase', 'Write it down in order and keep it offline'],
       import: ['Import wallet', 'Restore from an existing seed phrase']
@@ -172,6 +183,10 @@
     const [title, sub] = titles[view] || titles.welcome;
     el.gateTitle.textContent = title;
     el.gateSub.textContent = sub;
+    if (!isLanguage) {
+      el.langList.hidden = true;
+      el.langPickerBtn.setAttribute('aria-expanded', 'false');
+    }
 
     if (view === 'unlock') {
       document.getElementById('unlockPassword').value = '';
@@ -186,7 +201,55 @@
     if (view === 'import') el.importError.hidden = true;
   }
 
+  function applyLanguage() {
+    const label = state.language === 'en' ? 'English'
+      : state.language === 'es' ? 'Español'
+      : state.language === 'fr' ? 'Français'
+      : state.language === 'pt' ? 'Português'
+      : state.language === 'de' ? 'Deutsch'
+      : state.language === 'ar' ? 'العربية'
+      : 'English';
+    el.langPickerLabel.textContent = label;
+    document.querySelectorAll('.lang-option').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.lang === state.language);
+    });
+  }
+
+  function showFlashNotice(onContinue) {
+    openNoticeModal(
+      '<div class="notice-mark">⚠</div>' +
+      '<h2>Flash Notice</h2>' +
+      '<p class="lead notice-copy">Never submit your recovery phrase, private key, wallet password or authentication codes. Flash support will never ask for them.</p>' +
+      '<button class="primary-button" id="flashNoticeOk" type="button">I understand</button>',
+      (root) => {
+        root.querySelector('#flashNoticeOk').onclick = () => {
+          closeModal();
+          onContinue();
+        };
+      }
+    );
+  }
+
   function bindGate() {
+    el.langPickerBtn.addEventListener('click', () => {
+      const open = el.langList.hidden;
+      el.langList.hidden = !open;
+      el.langPickerBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.querySelectorAll('.lang-option').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.language = btn.dataset.lang;
+        localStorage.setItem(LANG_KEY, state.language);
+        applyLanguage();
+        el.langList.hidden = true;
+        el.langPickerBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+    el.langContinueBtn.addEventListener('click', () => {
+      localStorage.setItem(LANG_KEY, state.language);
+      showGateView('welcome');
+    });
+
     el.createBtn.addEventListener('click', () => showGateView('create'));
     el.importBtn.addEventListener('click', () => showGateView('import'));
     document.querySelectorAll('[data-gate-back]').forEach((btn) => {
@@ -216,8 +279,10 @@
         const keys = await WalletCore.createWallet(state.pendingPhrase, state.pendingPassword);
         state.pendingPhrase = '';
         state.pendingPassword = '';
-        enterApp(keys);
-        showToast('Wallet created.');
+        showFlashNotice(() => {
+          enterApp(keys);
+          showToast('Wallet created.');
+        });
       } catch (err) {
         el.finishCreateBtn.disabled = false;
         el.finishCreateBtn.textContent = 'Create wallet';
@@ -238,8 +303,10 @@
       if (btn) { btn.disabled = true; btn.textContent = 'Importing…'; }
       try {
         const keys = await WalletCore.createWallet(WalletCore.normalizePhrase(phrase), p1);
-        enterApp(keys);
-        showToast('Wallet imported.');
+        showFlashNotice(() => {
+          enterApp(keys);
+          showToast('Wallet imported.');
+        });
       } catch (err) {
         showFormError(el.importError, err.message || 'Could not import wallet.');
         if (btn) { btn.disabled = false; btn.textContent = 'Import wallet'; }
@@ -321,8 +388,8 @@
       updateBalanceCard();
       renderWalletChains();
     });
-    el.modalClose.addEventListener('click', closeModal);
-    el.modalBackdrop.addEventListener('click', (e) => { if (e.target === el.modalBackdrop) closeModal(); });
+    el.modalClose.addEventListener('click', () => { if (!el.modalBackdrop._blockClose) closeModal(); });
+    el.modalBackdrop.addEventListener('click', (e) => { if (e.target === el.modalBackdrop && !el.modalBackdrop._blockClose) closeModal(); });
     el.appShell.addEventListener('click', onAppClick);
   }
 
@@ -511,6 +578,16 @@
   /* ============================ modal ============================ */
 
   function openModal(html, mount) {
+    el.modalBackdrop._blockClose = false;
+    el.modalClose.hidden = false;
+    el.modalContent.innerHTML = html;
+    el.modalBackdrop.hidden = false;
+    if (mount) mount(el.modalContent);
+  }
+
+  function openNoticeModal(html, mount) {
+    el.modalBackdrop._blockClose = true;
+    el.modalClose.hidden = true;
     el.modalContent.innerHTML = html;
     el.modalBackdrop.hidden = false;
     if (mount) mount(el.modalContent);
@@ -518,6 +595,8 @@
 
   function closeModal() {
     el.modalBackdrop.hidden = true;
+    el.modalBackdrop._blockClose = false;
+    el.modalClose.hidden = false;
     el.modalContent.innerHTML = '';
   }
 
